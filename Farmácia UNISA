@@ -1,0 +1,92 @@
+# Criação de listas
+
+nomes = []
+lotes = []
+quantidades = []
+compras = []
+vendas = []
+
+lucroTotal = 0.0
+
+
+# definindo funçoes, neste código há quatro funções
+
+def cadastrar():
+    nome = input("Nome: ")
+    lote = input("Lote: ")
+    quantidade = int(input("Quantidade: "))
+    compra = float(input("Compra: "))
+    venda = float(input("Venda: "))
+
+    # append() como método de listas que adiciona um elemento ao final da lista.
+
+    nomes.append(nome)
+    lotes.append(lote)
+    quantidades.append(quantidade)
+    compras.append(compra)
+    vendas.append(venda)
+
+    print(f"Cadastrado lote: {lote}\n")
+
+
+# global para modificar a varável lucroTotal, len para retornar o tamanho da estrutura, range para uma sequência numérica
+
+def vender():
+    global lucroTotal
+
+    busca = input("Nome: ")
+    posição = -1
+
+    for i in range(len(nomes)):
+        if nomes[i] == busca:
+            posição = i
+            break
+
+    if posição == -1:
+        print("Não encontrado!\n")
+        return
+
+    quantidade_vendida = int(input("Quantidade: "))
+
+    quantidades[posição] = quantidades[posição] - quantidade_vendida
+
+    lucro = (vendas[posição] - compras[posição]) * quantidade_vendida
+    lucroTotal = lucroTotal + lucro
+
+    print(f"Vendido! Lucro: R${lucro:.2f}\n")
+
+
+def relatorio():
+    for i in range(len(nomes)):
+        print(f"Nome: {nomes[i]}\nLote: {lotes[i]}\nQuantidade: {quantidades[i]}\n")
+
+    print(f"Lucro Total: R${lucroTotal:.2f}\n")
+
+
+def inicio():
+    while True:
+        print("\n==============\nFARMÁCIA UNISA\n==============\n")
+        print("1 - Cadastrar\n2 - Vender\n3 - Relatório\n4 - Sair")
+
+        opção = int(input("Opção: "))
+
+        if opção == 1:
+            cadastrar()
+
+        elif opção == 2:
+            vender()
+
+        elif opção == 3:
+            relatorio()
+
+        elif opção == 4:
+            print(f"Lucro: R${lucroTotal:.2f}")
+            break
+
+        else:
+            print("Inválido\n")
+
+
+inicio()
+
+
