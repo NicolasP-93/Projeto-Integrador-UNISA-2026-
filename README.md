@@ -5,7 +5,7 @@
 > Sistema desenvolvido em Python para gerenciamento de estoque, registro de vendas e acompanhamento financeiro de medicamentos.
 
 
-## Sobre o Projeto
+# Sobre o Projeto
 
 Este projeto foi desenvolvido como requisito da disciplina de Projeto Integrador do curso de Análise e Desenvolvimento de Sistemas na UNISA - Universidade de Santo Amaro.
 
